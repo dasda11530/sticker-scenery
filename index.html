@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#F2E8D7">
-  <meta name="description" content="造景贴纸：10 万枚精绘贴纸、10 大分类、自由创作与闯关模式两个模块、5 章 30 关闯关地图、3 套叠景还原名作、6 种场景主题，拖一拖、贴一贴，造出属于你的小风景，还能一键下载 PNG。">
+  <meta name="description" content="造景贴纸 · 叠景还原：三个关卡（祈年殿 / 凤冠 / 黄鹤楼），底卡常显，零件自由摆放、自由旋转、缩放、翻转与层叠，支持日间/夜间模式，一键下载作品图。">
   <meta property="og:title" content="造景贴纸 · 10 万枚贴纸的造景小游戏">
-  <meta property="og:description" content="造景贴纸：10 万枚精绘贴纸、10 大分类、自由创作与闯关模式两个模块、30 个闯关关卡、3 套叠景还原名作，把喜欢的风景一枚一枚贴进画里。">
+  <meta property="og:description" content="造景贴纸 · 叠景还原：三个关卡（祈年殿 / 凤冠 / 黄鹤楼），底卡常显，零件自由摆放、自由旋转、缩放与层叠，支持日间/夜间模式。">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='15' fill='%23E07856'/%3E%3Ccircle cx='34' cy='14' r='5.5' fill='%23FCE1A0'/%3E%3Cpath d='M17 11 L26 25 H8 Z' fill='%23FFF7E8'/%3E%3Cpath d='M17 20 L28 35 H6 Z' fill='%23FFF7E8' opacity='.88'/%3E%3Crect x='15' y='34' width='4' height='7' rx='1.5' fill='%23FCE1A0'/%3E%3C/svg%3E">
   <title>造景贴纸 · 把喜欢的风景贴进画里</title>
@@ -1647,6 +1647,19 @@ body.theme-night .empty-hint-inner b { color: #F1E6D4 !important; }
 body.theme-night .rank-card.pulse { animation: none !important; }
 body.theme-night ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .18) !important; border-color: transparent !important; }
 
+
+/* ============================================================
+   v4.0.0 · 纯叠景三关：隐藏旧入口，底卡常显，旋转/缩放手柄
+   ============================================================ */
+.module-tabs, .module-note, #btnCampaign, #btnMasters, #rankCard, #freeThemeBlock, #freeWishBlock, #levelHud { display: none !important; }
+#btnPartsExit, #btnMasterAssist, #btnMasterExit, #btnMasterDoneFree { display: none !important; }
+#masterHud .master-actions { gap: 6px; }
+#masterHud .master-actions .btn { flex: 1 1 44%; justify-content: center; padding: 9px 6px; font-size: 12px; border-radius: 12px; }
+#btnMasterCheck { flex: 1 1 100% !important; }
+#masterHud[hidden] { display: none !important; }
+#selectorLayer { cursor: default; }
+#toggleTheme, #btnThemeToggle { display: inline-flex; }
+
 </style>
 </head>
 <body>
@@ -1680,11 +1693,11 @@ body.theme-night ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .18
     <div class="top-actions">
       <button class="btn ghost mobile-only" id="openPalette" type="button" aria-label="打开贴纸册">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
-        <span>贴纸</span>
+        <span>零件</span>
       </button>
-      <button class="btn ghost mobile-only" id="openWish" type="button" aria-label="打开玩法与模式">
+      <button class="btn ghost mobile-only" id="openWish" type="button" aria-label="打开关卡信息">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 5.9L12 16.4 6.7 19.3l1.2-5.9L3.4 9.3l6-.7L12 3z"/></svg>
-        <span>场景</span>
+        <span>关卡</span>
       </button>
       <button class="btn ghost icon-btn" id="btnUndo" type="button" aria-label="撤销" disabled>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
@@ -1725,8 +1738,7 @@ body.theme-night ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .18
           <button id="partsNext" type="button" aria-label="下一页零件">›</button>
         </div>
         <div class="parts-foot">
-          <button class="btn ghost" id="btnPartsMap" type="button">名作列表</button>
-          <button class="btn ghost" id="btnPartsExit" type="button">自由造景</button>
+          <button class="btn ghost" id="btnPartsMap" type="button" style="flex:1 1 100%">关卡列表</button>
         </div>
       </div>
       <div class="panel-heading">
@@ -1911,12 +1923,10 @@ body.theme-night ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .18
           <span id="masterHintText">从左侧零件盘点选零件，自由摆到画布上</span>
         </div>
         <div class="master-actions">
-          <button class="btn ghost" id="btnMasterAssist" type="button">辅助提示：关</button>
           <button class="btn ghost" id="btnMasterMouseHint" type="button">鼠标提示：关</button>
           <button class="btn ghost" id="btnMasterBright" type="button">日间模式</button>
-          <button class="btn ghost" id="btnMasterMap" type="button">名作列表</button>
+          <button class="btn ghost" id="btnMasterMap" type="button">关卡列表</button>
           <button class="btn ghost" id="btnMasterReset" type="button">重新开始</button>
-          <button class="btn ghost" id="btnMasterExit" type="button">自由造景</button>
           <button class="btn primary" id="btnMasterCheck" type="button">检查还原</button>
         </div>
       </div>
@@ -1957,12 +1967,12 @@ body.theme-night ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .18
   <div class="modal-card masters-card" role="dialog" aria-modal="true" aria-label="叠景还原">
     <div class="modal-head">
       <div>
-        <span class="modal-kicker">叠景还原</span>
-        <h2>典藏名作 · 自由叠景</h2>
-        <p class="modal-sub">三套名作拆成一件件可自由摆放的图纸零件：没有固定点位，也没有“该放哪里”的提示。点「开始还原」后从零件盘取件，自行拖动、旋转、缩放、翻转并调整层叠遮挡，让画面与参考图一致；点右侧「检查还原」验收位置、角度、大小、方向与重叠处的先后顺序。画布背景固定为纯白并可切换日间 / 夜间模式；「辅助提示」「鼠标提示」按钮默认关闭（快捷键 H / M）：前者显示淡色参考蓝图与吸附，后者开启后点零件直接自动放到正确位置、点画布上的零件一键归位。</p>
+        <span class="modal-kicker">叠景还原 · 三个关卡</span>
+        <h2>关卡列表</h2>
+        <p class="modal-sub">第 1 关 祈年殿（121 件）→ 第 2 关 凤冠（84 件）→ 第 3 关 黄鹤楼（93 件）。画布上始终显示淡淡的底卡参考图，零件放进画布后自行拖动、拖上方圆点自由旋转、拖右下角块放大缩小、翻转并调整层叠遮挡；放好全部零件点「检查还原」验收位置、角度、大小、方向与重叠先后。想省事可打开「鼠标提示」（快捷键 M），点零件即自动放到正确位置；「辅助提示」按钮已取消。</p>
       </div>
-      <div class="campaign-total">已完成 <b id="mastersTotalDone">0</b> / <span id="mastersTotalSets">3</span> 套</div>
-      <button class="modal-close" id="closeMasters" type="button" aria-label="关闭名作列表">✕</button>
+      <div class="campaign-total">已通关 <b id="mastersTotalDone">0</b> / <span id="mastersTotalSets">3</span> 关</div>
+      <button class="modal-close" id="closeMasters" type="button" aria-label="关闭关卡列表">✕</button>
     </div>
     <div class="masters-body" id="mastersBody"></div>
   </div>
@@ -1975,10 +1985,10 @@ body.theme-night ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .18
     <p class="master-done-sub" id="masterDoneSub"></p>
     <p class="master-done-desc" id="masterDoneDesc"></p>
     <div class="result-actions">
-      <button class="btn ghost" id="btnMasterDoneAgain" type="button">再还原一次</button>
-      <button class="btn ghost" id="btnMasterDoneList" type="button">名作列表</button>
-      <button class="btn ghost" id="btnMasterDoneFree" type="button">自由造景</button>
-      <button class="btn primary" id="btnMasterDoneExport" type="button">下载作品图片</button>
+      <button class="btn ghost" id="btnMasterDoneAgain" type="button">再玩一次</button>
+      <button class="btn ghost" id="btnMasterDoneList" type="button">关卡列表</button>
+      <button class="btn ghost" id="btnMasterDoneExport" type="button">下载作品图片</button>
+      <button class="btn primary" id="btnMasterDoneNext" type="button">下一关 →</button>
     </div>
   </div>
 </div>
@@ -1989,25 +1999,24 @@ body.theme-night ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .18
       <div>
         <span class="modal-kicker">玩法说明 · 设置</span>
         <h2>欢迎来到造景贴纸</h2>
-        <p class="modal-sub">10 万枚精绘贴纸 · 10 大分类 · 自由创作 / 闯关模式 两个模块 · 3 套叠景名作 · 6 种场景主题</p>
+        <p class="modal-sub">三个关卡：祈年殿 → 凤冠 → 黄鹤楼 · 自由叠景还原 · 日间 / 夜间模式</p>
       </div>
       <button class="modal-close" id="closeHelp" type="button" aria-label="关闭说明">✕</button>
     </div>
     <div class="help-body">
       <div class="help-grid">
-        <div class="help-step"><span class="help-ico">1</span><div><b>挑贴纸</b><p>在左侧贴纸册选分类、按造型筛选或搜索名字，也可以用「＋ 随机」让命运帮你挑一枚。每页 24 枚，共 10 万枚可选，页码可直接跳转。</p></div></div>
-        <div class="help-step"><span class="help-ico">2</span><div><b>摆进画里</b><p>点一下贴进画布，拖动即可移动；底栏可翻转、旋转、缩放、调整上下层、复制与删除，方向键还能微调位置。</p></div></div>
-        <div class="help-step"><span class="help-ico">3</span><div><b>自由创作</b><p>右侧顶部有「自由创作 / 闯关模式」两个模块标签。自由创作模块里切换 6 种场景主题、完成心愿单收集 ★，称号从见习造景师一路升到星光贴纸大师；切到闯关模式后场景主题与心愿单会收起，不再常驻。</p></div></div>
-        <div class="help-step"><span class="help-ico">4</span><div><b>闯关模式</b><p>点右侧顶部「闯关模式」标签进入 5 章 30 关：完成右侧主目标过关，再完成两个附加挑战拿满 3 ★，过关后解锁下一关；关卡进行中同样在这个模块里显示进度与操作。</p></div></div>
-        <div class="help-step help-step-wide"><span class="help-ico">5</span><div><b>叠景还原</b><p>点右侧「叠景还原」进入祈年殿（121 件）、凤冠（84 件）、黄鹤楼（93 件）三套名作：没有固定点位。从零件盘取件后，零件会随机落在画布上并带上随机角度、大小或翻转；自行拖动、旋转、缩放、翻转并调整层叠遮挡，让画面与参考图一致，再点「检查还原」验收位置、角度、大小、方向与重叠先后。画布背景日间纯白、夜间深色。「日间模式 / 夜间模式」（快捷键 B）切换的是整个页面的明暗主题并自动保存。「辅助提示」（快捷键 H）默认关闭：开启后才显示淡色参考蓝图并吸附。「鼠标提示」（快捷键 M）默认关闭，开启后就是自动放置模式：点零件盘里的任意零件，它会自己飞到正确位置（位置、角度、大小、方向全部对齐）；已经放上画布但没摆正的零件，点一下它也会一键归位。关闭后就是普通手动摆放。</p></div></div>
-              </div>
+        <div class="help-step"><span class="help-ico">1</span><div><b>开局就是三关</b><p>打开就直接进入叠景还原第 1 关「祈年殿」；右上「关卡列表」可切到第 2 关「凤冠」、第 3 关「黄鹤楼」。每关通关后自动弹出下一关入口，进度自动保存。</p></div></div>
+        <div class="help-step"><span class="help-ico">2</span><div><b>底卡常显</b><p>画布上始终有一张淡淡的底卡参考图，不用点任何按钮；零件盘里点选零件放进画布，对着底卡摆就行。</p></div></div>
+        <div class="help-step"><span class="help-ico">3</span><div><b>自由旋转与缩放</b><p>选中零件后：拖动它移动；拖选框上方的圆点可任意角度自由旋转；拖右下角的小方块可放大缩小；触屏可用双指捏合缩放和旋转；鼠标 Shift + 滚轮也能旋转。底栏按钮同样可用。</p></div></div>
+        <div class="help-step"><span class="help-ico">4</span><div><b>层级与验收</b><p>重叠的零件按摆放先后覆盖，用底栏的上移 / 下移调整层叠顺序；放好全部零件后点「检查还原」验收位置、角度、大小、翻转方向和层叠先后，通过即通关。</p></div></div>
+      </div>
       <div class="help-settings">
         <div class="help-set-row"><div><b>日间 / 夜间模式</b><p>切换整个页面与叠景画布的明暗主题，选择会自动保存（快捷键 B）。</p></div><button class="btn ghost" id="btnHelpNight" type="button">日间模式</button></div>
         <div class="help-set-row"><div><b>音效</b><p>操作时的轻提示音，可随时开关（手机端在这里控制）。</p></div><button class="btn ghost" id="btnHelpSound" type="button">音效：开</button></div>
-        <div class="help-set-row"><div><b>进度存档</b><p>作品、闯关与叠景还原进度只保存在这台设备的浏览器里，不会上传到服务器。</p></div><button class="btn ghost danger" id="btnResetProgress" type="button">重置全部进度</button></div>
+        <div class="help-set-row"><div><b>进度存档</b><p>三个关卡的还原进度只保存在这台设备的浏览器里，不会上传到服务器。</p></div><button class="btn ghost danger" id="btnResetProgress" type="button">重置全部进度</button></div>
       </div>
-      <p class="help-keys">快捷键：Ctrl+Z 撤销 · Ctrl+Y 重做 · Delete 删除（零件放回零件盘）· 方向键微调 · [ ] 旋转 · + − 缩放 · H 辅助提示 · M 鼠标提示 · B 日间/夜间</p>
-      <p class="help-foot" id="helpVersion">造景贴纸 · 原创商用版 v3.3.0</p>
+      <p class="help-keys">快捷键：Ctrl+Z 撤销 · Ctrl+Y 重做 · Delete 删除（零件放回零件盘）· 方向键微调 · [ ] 旋转 · Shift+滚轮旋转 · + − 缩放 · M 鼠标提示 · B 日间/夜间</p>
+      <p class="help-foot" id="helpVersion">造景贴纸 · 原创商用版 v4.0.0</p>
     </div>
   </div>
 </div>
@@ -8802,6 +8811,8 @@ let selId = null;        // 当前选中的贴纸 id
 let activeCat = 'plant';
 let nextId = 1;
 let drag = null;
+const activePointers = new Map();
+let pinch = null;
 const PALETTE_PAGE_SIZE = 24;
 let palettePage = 1;
 let paletteQuery = '';
@@ -8895,7 +8906,7 @@ function cacheEls() {
     'btnMasterMouseHint', 'btnMasterBright', 'mouseHintLayer', 'cursorHalo',
     'btnThemeToggle', 'btnThemeToggleTxt', 'btnThemeToggleIco', 'btnHelpNight',
     'masterDoneModal', 'masterDoneTitle', 'masterDoneSub', 'masterDoneDesc',
-    'btnMasterDoneAgain', 'btnMasterDoneList', 'btnMasterDoneFree', 'btnMasterDoneExport',
+    'btnMasterDoneAgain', 'btnMasterDoneList', 'btnMasterDoneFree', 'btnMasterDoneExport', 'btnMasterDoneNext',
   ];
   ids.forEach(id => { els[id] = document.getElementById(id); });
 }
@@ -9043,13 +9054,27 @@ function stickerMarkup(it) {
   return `<g class="${cls}" data-id="${it.id}" transform="${instanceTransform(it)}"${fx}><g class="art">${def.svg}</g></g>`;
 }
 
+function itemLocalToScene(it, lx, ly) {
+  const s = it.scale, ay = 50;
+  const sx = s * (it.flip < 0 ? -1 : 1);
+  const dx = (lx - 50) * sx, dy = (ly - ay) * s;
+  const rad = (it.rot || 0) * Math.PI / 180;
+  return { x: it.x + dx * Math.cos(rad) - dy * Math.sin(rad), y: it.y + dx * Math.sin(rad) + dy * Math.cos(rad) };
+}
+
 function drawSelector() {
   const it = getSel();
   if (!it) { els.selectorLayer.innerHTML = ''; return; }
   els.selectorLayer.innerHTML =
     `<g transform="${instanceTransform(it)}">` +
     `<rect x="1.5" y="1.5" width="97" height="97" rx="10" fill="none" stroke="#E07856" stroke-width="2.6" stroke-dasharray="8 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/>` +
-    `<circle cx="96" cy="4" r="4.2" fill="#FFF7EC" stroke="#E07856" stroke-width="2.2" vector-effect="non-scaling-stroke"/>` +
+    `<line x1="50" y1="1.5" x2="50" y2="-24" stroke="#E07856" stroke-width="2.2" vector-effect="non-scaling-stroke"/>` +
+    `<circle cx="50" cy="-24" r="7" fill="#FFF7EC" stroke="#E07856" stroke-width="2.4" vector-effect="non-scaling-stroke"/>` +
+    `<path d="M44.6 -27 A7 7 0 0 1 55.4 -27" fill="none" stroke="#E07856" stroke-width="1.8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>` +
+    `<rect x="-3" y="-3" width="11" height="11" rx="3" fill="#FFF7EC" stroke="#E07856" stroke-width="2.4" vector-effect="non-scaling-stroke"/>` +
+    `<rect x="92" y="-3" width="11" height="11" rx="3" fill="#FFF7EC" stroke="#E07856" stroke-width="2.4" vector-effect="non-scaling-stroke"/>` +
+    `<rect x="-3" y="92" width="11" height="11" rx="3" fill="#FFF7EC" stroke="#E07856" stroke-width="2.4" vector-effect="non-scaling-stroke"/>` +
+    `<rect x="92" y="92" width="11" height="11" rx="3" fill="#FFF7EC" stroke="#E07856" stroke-width="2.4" vector-effect="non-scaling-stroke"/>` +
     `</g>`;
 }
 
@@ -9075,9 +9100,9 @@ function updateToolbar() {
   els.stageCard.classList.toggle('has-sel', !!it);
   if (it) {
     const def = STICKER_MAP[it.type];
-    els.stageHint.innerHTML = `<b>${def.name}</b> · 拖动移动 · 滚轮缩放 · 方向键微调`;
+    els.stageHint.innerHTML = `<b>${def.name}</b> · 拖动移动 · 拖上方圆点自由旋转 · 拖四角方块缩放`;
   } else if (state.mode === 'master') {
-    els.stageHint.innerHTML = '点零件放进画布，自由摆放 · 旋转 · 缩放 · 翻转 · 层叠';
+    els.stageHint.innerHTML = '点零件放进画布 · 拖动摆位置 · 上方圆点自由旋转 · 四角方块放大缩小';
   } else {
     els.stageHint.innerHTML = '点选贴纸放进画布，拖动摆到喜欢的位置';
   }
@@ -9374,6 +9399,55 @@ function toScene(e) {
 
 function onSceneDown(e) {
   if (e.pointerType === 'mouse' && e.button !== 0) return;
+  const p0 = toScene(e);
+  activePointers.set(e.pointerId, p0);
+
+  if (activePointers.size === 2 && selId != null) {
+    const it = getSel();
+    if (it) {
+      const pts = [...activePointers.values()];
+      const a = pts[0], b = pts[1];
+      e.preventDefault();
+      pinch = {
+        id: it.id,
+        baseScale: it.scale,
+        baseRot: it.rot || 0,
+        startDist: Math.max(1, Math.hypot(b.x - a.x, b.y - a.y)),
+        startAng: Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI,
+        moved: false,
+      };
+      window.addEventListener('pointermove', onDragMove);
+      window.addEventListener('pointerup', onDragEnd);
+      window.addEventListener('pointercancel', onDragEnd);
+      return;
+    }
+  }
+
+  const sel = getSel();
+  if (sel && activePointers.size === 1) {
+    const rk = itemLocalToScene(sel, 50, -24);
+    const hitR = Math.max(28, 20 * sel.scale);
+    if (Math.hypot(p0.x - rk.x, p0.y - rk.y) <= hitR) {
+      e.preventDefault();
+      drag = { id: sel.id, mode: 'rotate', offset: (sel.rot || 0) - Math.atan2(p0.y - sel.y, p0.x - sel.x) * 180 / Math.PI, moved: false };
+      window.addEventListener('pointermove', onDragMove);
+      window.addEventListener('pointerup', onDragEnd);
+      window.addEventListener('pointercancel', onDragEnd);
+      return;
+    }
+    for (const [lx, ly] of [[0, 0], [100, 0], [0, 100], [100, 100]]) {
+      const ck = itemLocalToScene(sel, lx, ly);
+      if (Math.hypot(p0.x - ck.x, p0.y - ck.y) <= hitR) {
+        e.preventDefault();
+        drag = { id: sel.id, mode: 'scale', startDist: Math.max(1, Math.hypot(p0.x - sel.x, p0.y - sel.y)), startScale: sel.scale, moved: false };
+        window.addEventListener('pointermove', onDragMove);
+        window.addEventListener('pointerup', onDragEnd);
+        window.addEventListener('pointercancel', onDragEnd);
+        return;
+      }
+    }
+  }
+
   const g = e.target && e.target.closest ? e.target.closest('.inst') : null;
   if (!g) {
     if (selId != null) select(null);
@@ -9384,19 +9458,52 @@ function onSceneDown(e) {
   if (!it) return;
   e.preventDefault();
   select(id);
-  const p = toScene(e);
-  drag = { id, el: g, dx: p.x - it.x, dy: p.y - it.y, moved: false };
+  drag = { id, el: g, dx: p0.x - it.x, dy: p0.y - it.y, moved: false, mode: 'move' };
   window.addEventListener('pointermove', onDragMove);
   window.addEventListener('pointerup', onDragEnd);
   window.addEventListener('pointercancel', onDragEnd);
 }
 
 function onDragMove(e) {
+  if (e.pointerId != null && activePointers.has(e.pointerId)) activePointers.set(e.pointerId, toScene(e));
+  if (pinch) {
+    const pts = [...activePointers.values()];
+    if (pts.length >= 2) {
+      const it = getItem(pinch.id);
+      if (it) {
+        const a = pts[0], b = pts[1];
+        const dist = Math.max(1, Math.hypot(b.x - a.x, b.y - a.y));
+        const ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+        it.scale = clamp(pinch.baseScale * (dist / pinch.startDist), 0.2, 8);
+        it.rot = pinch.baseRot + (ang - pinch.startAng);
+        pinch.moved = true;
+        applyTransformEl(it);
+        if (state.mode === 'master') renderMasterHud();
+      }
+    }
+    return;
+  }
   if (!drag) return;
   const it = getItem(drag.id);
   if (!it) return;
   const def = STICKER_MAP[it.type];
   const p = toScene(e);
+  if (drag.mode === 'rotate') {
+    const deg = (Math.abs(p.x - it.x) < 0.001 && Math.abs(p.y - it.y) < 0.001) ? (it.rot || 0) : Math.atan2(p.y - it.y, p.x - it.x) * 180 / Math.PI;
+    it.rot = deg + drag.offset;
+    drag.moved = true;
+    applyTransformEl(it);
+    if (state.mode === 'master') renderMasterHud();
+    return;
+  }
+  if (drag.mode === 'scale') {
+    const dist = Math.hypot(p.x - it.x, p.y - it.y);
+    it.scale = clamp(drag.startScale * (dist / drag.startDist), 0.2, 8);
+    drag.moved = true;
+    applyTransformEl(it);
+    if (state.mode === 'master') renderMasterHud();
+    return;
+  }
   let x = clamp(p.x - drag.dx, 28, 1572);
   let y = clamp(p.y - drag.dy, 90, 992);
   let snapped = false;
@@ -9412,7 +9519,20 @@ function onDragMove(e) {
   if (state.mode !== 'master') els.guideLayer.style.opacity = snapped ? '1' : '0';
 }
 
-function onDragEnd() {
+function onDragEnd(e) {
+  if (e && e.pointerId != null) activePointers.delete(e.pointerId);
+  if (pinch) {
+    if (activePointers.size >= 2) return;
+    const moved = pinch.moved;
+    pinch = null;
+    drag = null;
+    window.removeEventListener('pointermove', onDragMove);
+    window.removeEventListener('pointerup', onDragEnd);
+    window.removeEventListener('pointercancel', onDragEnd);
+    if (moved) { sfx('tick'); pushHistory(); save(); }
+    if (state.mode === 'master') renderMasterHud();
+    return;
+  }
   if (!drag) return;
   window.removeEventListener('pointermove', onDragMove);
   window.removeEventListener('pointerup', onDragEnd);
@@ -9420,11 +9540,12 @@ function onDragEnd() {
   if (state.mode !== 'master') els.guideLayer.style.opacity = '0';
   const moved = drag.moved;
   const dragId = drag.id;
+  const mode = drag.mode;
   drag = null;
   if (state.mode === 'master') {
     const it = getItem(dragId);
     if (it) {
-      if (!moved && masterMouseHint) {
+      if (mode === 'move' && !moved && masterMouseHint) {
         const set = currentMaster();
         const p = set && set.partById[it.type];
         if (p) {
@@ -9442,7 +9563,7 @@ function onDragEnd() {
           return;
         }
       } else if (moved) {
-        tryAssistSnap(it); applyTransformEl(it); renderMasterHud();
+        renderMasterHud();
       }
     }
   }
@@ -9458,11 +9579,18 @@ function onSceneWheel(e) {
   const it = getSel();
   if (!it) return;
   e.preventDefault();
+  if (e.shiftKey) {
+    it.rot = (it.rot || 0) + (e.deltaY > 0 ? -5 : 5);
+    applyTransformEl(it);
+    pushHistoryDebounced();
+    save();
+    if (state.mode === 'master') renderMasterHud();
+    return;
+  }
   const factor = e.deltaY > 0 ? 0.92 : 1.08;
   const next = clamp(it.scale * factor, 0.2, 8);
   if (Math.abs(next - it.scale) < 0.0001) return;
   it.scale = next;
-  if (state.mode === 'master') tryAssistSnap(it);
   applyTransformEl(it);
   pushHistoryDebounced();
   save();
@@ -9475,7 +9603,6 @@ function onKeyDown(e) {
   const mod = e.ctrlKey || e.metaKey;
   const key = e.key;
   const lower = key.length === 1 ? key.toLowerCase() : key;
-  if (!mod && lower === 'h' && state.mode === 'master') { masterAssistToggle(); return; }
   if (!mod && lower === 'm' && state.mode === 'master') { masterMouseHintToggle(); return; }
   if (!mod && lower === 'b' && state.mode === 'master') { masterBrightToggle(); return; }
   if (mod && lower === 'z') { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
@@ -10405,11 +10532,12 @@ const MASTER_NIGHT_BG = '#1B1D24';
 function renderGuideHint() {
   const set = currentMaster();
   if (!set || !els.guideLayer) return;
-  if (masterAssist && set._thumb) {
-    els.guideLayer.style.opacity = '1';
-    els.guideLayer.innerHTML = `<image href="${set._thumb}" x="0" y="0" width="1600" height="1000" opacity="0.22" preserveAspectRatio="xMidYMid slice" pointer-events="none"/>`;
+  els.guideLayer.style.opacity = '1';
+  if (set._thumb) {
+    els.guideLayer.innerHTML = `<image href="${set._thumb}" x="0" y="0" width="1600" height="1000" opacity="0.26" preserveAspectRatio="xMidYMid slice" pointer-events="none"/>`;
   } else {
     els.guideLayer.innerHTML = '';
+    if (typeof MASTER_CHIPS !== 'undefined') MASTER_CHIPS.ensureThumb(set).then(() => { if (state.mode === 'master' && state.masterId === set.id) renderGuideHint(); }).catch(() => {});
   }
 }
 
@@ -10511,7 +10639,8 @@ function renderMasterHud() {
   const ev = evalMaster(set);
   const total = set.parts.length;
   const pct = Math.round((ev.placed / total) * 100);
-  els.masterKicker.textContent = set.tag || '叠景还原 · 典藏名作';
+  const lvIdx = Math.max(0, MASTER_SETS.findIndex(s => s.id === set.id));
+  els.masterKicker.textContent = `叠景还原 · 第 ${lvIdx + 1} / ${MASTER_SETS.length} 关`;
   els.masterTheme.textContent = '自由叠景';
   els.masterTitle.textContent = set.name;
   els.masterDesc.textContent = set.desc || '';
@@ -10525,10 +10654,6 @@ function renderMasterHud() {
       : masterMouseHint
         ? `鼠标提示已开 · 点零件自动放好（还剩 ${ev.missing} 件）`
         : `自由摆放 · 旋转 · 缩放 · 翻转 · 层叠（还剩 ${ev.missing} 件）`;
-  if (els.btnMasterAssist) {
-    els.btnMasterAssist.textContent = masterAssist ? '辅助提示：开' : '辅助提示：关';
-    els.btnMasterAssist.classList.toggle('active', masterAssist);
-  }
   if (els.btnMasterMouseHint) {
     els.btnMasterMouseHint.textContent = masterMouseHint ? '鼠标提示：开' : '鼠标提示：关';
     els.btnMasterMouseHint.classList.toggle('active', masterMouseHint);
@@ -10562,21 +10687,21 @@ function renderMasters() {
   els.mastersTotalDone.textContent = String(masterDoneCount());
   els.mastersTotalSets.textContent = String(MASTER_SETS.length);
   let html = '<div class="masters-grid">';
-  for (const s of MASTER_SETS) {
+  MASTER_SETS.forEach((s, li) => {
     const isDone = !!(state.masterDone[s.id] && state.masterDone[s.id].done);
     const cur = state.mode === 'master' && state.masterId === s.id;
     const savedCount = masterWorkItems(s.id).length;
-    const meta = isDone ? '已还原 ✓' : cur ? '正在还原' : savedCount > 0 ? `已放 ${savedCount} 件` : '未开始';
+    const meta = isDone ? '已通关 ✓' : cur ? '正在玩' : savedCount > 0 ? `已放 ${savedCount} 件` : '未开始';
     html += `<button class="master-card${isDone ? ' done' : ''}${cur ? ' cur' : ''}" type="button" data-master="${s.id}">` +
       `<span class="master-thumb" aria-hidden="true"><svg viewBox="0 0 1600 1000"><g>${masterPreviewSvg(s)}</g></svg></span>` +
       `<span class="master-info">` +
-      `<span class="master-tag">${s.tag || ''}</span>` +
+      `<span class="master-tag">第 ${li + 1} 关 · 叠景名作</span>` +
       `<b class="master-name">${s.name}<em>${s.parts.length} 件零件</em></b>` +
       `<span class="master-sub">${s.sub || ''}</span>` +
       `<span class="master-desc-text">${s.desc || ''}</span>` +
-      `<span class="master-foot"><span class="master-pct">${s.parts.length} 件 · ${meta}</span><span class="master-go">${isDone ? '再还原一次' : savedCount > 0 ? '继续还原' : '开始还原'} →</span></span>` +
+      `<span class="master-foot"><span class="master-pct">${s.parts.length} 件 · ${meta}</span><span class="master-go">${isDone ? '再玩一次' : savedCount > 0 ? '继续玩' : '开始第 ' + (li + 1) + ' 关'} →</span></span>` +
       `</span></button>`;
-  }
+  });
   html += '</div>';
   els.mastersBody.innerHTML = html;
 }
@@ -10866,8 +10991,14 @@ function masterCheck() {
 
 function showMasterDone(set, first) {
   els.masterDoneTitle.textContent = `${set.name} · 还原完成！`;
-  els.masterDoneSub.textContent = `${first ? '首次完成' : '再次完成'} · 共 ${set.parts.length} 件零件 · 已完成 ${masterDoneCount()} / ${MASTER_SETS.length} 套`;
+  els.masterDoneSub.textContent = `${first ? '首次通关' : '再次通关'} · 共 ${set.parts.length} 件零件 · 已通关 ${masterDoneCount()} / ${MASTER_SETS.length} 关`;
   els.masterDoneDesc.textContent = set.desc || '';
+  const idx = MASTER_SETS.findIndex(s => s.id === set.id);
+  const next = idx >= 0 && idx < MASTER_SETS.length - 1 ? MASTER_SETS[idx + 1] : null;
+  if (els.btnMasterDoneNext) {
+    els.btnMasterDoneNext.hidden = !next;
+    els.btnMasterDoneNext.textContent = next ? `下一关：${next.name} →` : '';
+  }
   els.masterDoneModal.hidden = false;
   syncModalBody();
 }
@@ -10930,13 +11061,10 @@ function bindEvents() {
     if (btn) enterMaster(btn.dataset.master);
   });
   els.btnPartsMap.addEventListener('click', openMasters);
-  els.btnPartsExit.addEventListener('click', exitMaster);
   els.partsPrev.addEventListener('click', () => { partsPage -= 1; renderPartsTray(); sfx('tick'); });
   els.partsNext.addEventListener('click', () => { partsPage += 1; renderPartsTray(); sfx('tick'); });
   els.btnMasterMap.addEventListener('click', openMasters);
   els.btnMasterReset.addEventListener('click', restartMaster);
-  els.btnMasterExit.addEventListener('click', exitMaster);
-  els.btnMasterAssist.addEventListener('click', masterAssistToggle);
   els.btnMasterMouseHint.addEventListener('click', masterMouseHintToggle);
   els.btnMasterBright.addEventListener('click', masterBrightToggle);
   els.btnMasterCheck.addEventListener('click', masterCheck);
@@ -10962,7 +11090,12 @@ function bindEvents() {
     if (id) restartMaster();
   });
   els.btnMasterDoneList.addEventListener('click', () => { closeMasterDone(); openMasters(); });
-  els.btnMasterDoneFree.addEventListener('click', () => { closeMasterDone(); exitMaster(); });
+  if (els.btnMasterDoneNext) els.btnMasterDoneNext.addEventListener('click', () => {
+    const idx = MASTER_SETS.findIndex(s => s.id === state.masterId);
+    const next = idx >= 0 && idx < MASTER_SETS.length - 1 ? MASTER_SETS[idx + 1] : null;
+    closeMasterDone();
+    if (next) loadMaster(next.id);
+  });
   els.btnMasterDoneExport.addEventListener('click', () => { exportImage(); });
   els.masterDoneModal.addEventListener('click', e => { if (e.target === els.masterDoneModal) closeMasterDone(); });
 
@@ -11118,18 +11251,20 @@ function init() {
   }
   const saved = loadState();
   state = saved || freshState();
-  nextId = state.items.reduce((m, it) => Math.max(m, it.id), 0) + 1;
+  state.mode = 'master';
+  state.module = 'free';
+  const startId = (state.masterId && MASTER_MAP[state.masterId]) ? state.masterId : 'qinian';
+  state.masterId = startId;
+  nextId = 1;
   activeCat = 'plant';
+  masterAssist = false;
+  masterMouseHint = false;
 
   syncThemeUI(false);
   renderPalette();
   renderAllStickers();
   updateToolbar();
   updateModeUI();
-  if (state.mode === 'master' && currentMaster()) {
-    masterAssist = false;
-    if (typeof MASTER_CHIPS !== 'undefined') MASTER_CHIPS.ensureAllThumbs().then(() => { if (state.mode === 'master') refreshMasterUI(); }).catch(() => {});
-  }
   renderCommissions();
   renderLevelHud();
   updateLevelGuides();
@@ -11139,6 +11274,7 @@ function init() {
   bindEvents();
   fitScene();
   requestAnimationFrame(fitScene);
+  loadMaster(startId);
   saveNow();
 }
 
